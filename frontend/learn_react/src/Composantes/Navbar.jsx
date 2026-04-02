@@ -77,7 +77,7 @@ function Navbar() {
                 type="button"
                 onClick={() => setShowUserMenu((s) => !s)}
               >
-                👋 {user?.name} ▾
+                 {user?.name} ▾
               </button>
 
               {showUserMenu && (

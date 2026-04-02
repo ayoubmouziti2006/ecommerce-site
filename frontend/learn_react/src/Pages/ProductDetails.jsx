@@ -11,6 +11,7 @@ import Footer from "../Composantes/Footer";
 import { useCart } from "../Context/CartContext";
 import { useAuthUi } from "../Context/AuthUiContext";
 import { getProductImage } from "../api/imageUrl";
+import Reviews from "../Composantes/Reviews";
 
 import "./ProductDetails.css";
 
@@ -70,6 +71,7 @@ function ProductDetails() {
           </div>
         </div>
       </div>
+      <Reviews productId={product.id} />
       <Footer />
     </>
   );

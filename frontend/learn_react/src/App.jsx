@@ -25,6 +25,8 @@ import Profile from "./Pages/Profile";
 import AdminOrders from "./Pages/admin/AdminOrders";
 import AuthRoute from "./Routes/AuthRoute";
 import ClientRoute from "./Routes/ClientRoute";
+import AdminReviews from "./Pages/admin/AdminReviews";
+import AdminMessages from "./Pages/admin/AdminMessages";
 function App() {
   return (
     <>
@@ -55,8 +57,10 @@ function App() {
           <Route path="categories/new" element={<AdminCategoryForm mode="create" />} />
           <Route path="categories/:id/edit" element={<AdminCategoryForm mode="edit" />} />
           <Route path="orders" element={<AdminOrders />} />
+          <Route path="messages" element={<AdminMessages />} />
         </Route>
         <Route path="/profile" element={<AuthRoute><Profile /></AuthRoute>} />
+          <Route path="/admin/reviews" element={<AdminReviews />} />
       </Routes>
 
     </>

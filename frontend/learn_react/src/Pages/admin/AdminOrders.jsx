@@ -45,7 +45,7 @@ export default function AdminOrders() {
 
   return (
     <div>
-      <h1 className="admin-h1">Commandes (Admin)</h1>
+      <h1 className="admin-h1">Commandes </h1>
 
       {orders.length === 0 ? (
         <p>Aucune commande.</p>

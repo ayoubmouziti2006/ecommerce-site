@@ -61,7 +61,7 @@ function CartPage() {
                 body: JSON.stringify({ address, phone }),
             });
 
-            show("✅ تم تأكيد الطلب!", { type: "success" });
+            show("Votre commande a été confirmée.", { type: "success" });
             setShowCheckout(false);
             setAddress("");
             setPhone("");

@@ -33,7 +33,7 @@ export default function AdminDashboard() {
       // Extract total from paginated response: pRes.data.total (or fallback to data array length)
       const pTotal = pRes?.data?.total ?? normalizeList(pRes).length;
       setProductsTotal(pTotal);
-      
+
       setCategories(normalizeList(cRes));
       setOrders(normalizeList(oRes));
     } catch (e) {
@@ -87,6 +87,8 @@ export default function AdminDashboard() {
           <Link className="ad-btn" to="/admin/products/new">+ Product</Link>
           <Link className="ad-btn" to="/admin/categories/new">+ Category</Link>
           <Link className="ad-btn ghost" to="/admin/orders">View Orders</Link>
+          <Link className="ad-btn ghost" to="/admin/reviews">View Reviews</Link>
+          <Link className="ad-btn ghost" to="/admin/messages">View Messages</Link>
         </div>
       </div>
 

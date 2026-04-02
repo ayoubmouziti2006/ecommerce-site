@@ -88,3 +88,14 @@
     grid-template-columns: 1fr;
   }
 }
+.contact-success {
+  color: #22c55e;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.contact-error {
+  color: #ef4444;
+  margin: 10px 0;
+  font-weight: 600;
+}

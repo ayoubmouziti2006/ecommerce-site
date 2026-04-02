@@ -3,7 +3,7 @@
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background-color: #3b82f6;  /* اللون الأزرق المتناسق مع الموقع */
+  background-color: #b5c5e3;  /* اللون الأزرق المتناسق مع الموقع */
   padding: 12px 20px;
   border-radius: 25px;  /* حواف مدورة بشكل أفضل */
   display: flex;
@@ -19,7 +19,7 @@
 
 /* تأثير hover */
 .notch:hover {
-  background-color: #3181e1;  /* تغير اللون عند مرور الماوس */
+  background-color: #a2bddf;  /* تغير اللون عند مرور الماوس */
 }
 
 /* تصميم أيقونة داخل notch */

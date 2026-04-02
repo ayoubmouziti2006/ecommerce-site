@@ -1,12 +1,44 @@
 // Notch.jsx
 import React, { useState } from 'react';
+import { apiFetch } from '../api/apiFetch';
 import './Notch.css';  // استيراد ملف الـ CSS الخاص بـ notch
 
 const Notch = () => {
     const [showChat, setShowChat] = useState(false);
+    const [messages, setMessages] = useState([{
+        sender: 'bot',
+        text: "Hey Gamer! 👋 Je suis GamerBot, ton assistant virtuel. Pose-moi des questions sur nos produits, prix, livraison... Je suis là pour t'aider !"
+    }]);
+    const [inputText, setInputText] = useState('');
 
     const toggleChat = () => {
         setShowChat(!showChat);  // تغيير حالة الـ chat عند الضغط
+    };
+
+    const sendMessage = async () => {
+        const trimmed = inputText.trim();
+        if (!trimmed) return;
+        setMessages(prev => [...prev, { sender: 'user', text: trimmed }]);
+        setInputText('');
+
+        try {
+            const data = await apiFetch('/chatbot', {
+                method: 'POST',
+                body: JSON.stringify({ message: trimmed })
+            });
+            const botReply = data.reply || data.error || 'Erreur de réponse';
+            setMessages(prev => [...prev, { sender: 'bot', text: botReply }]);
+        } catch (e) {
+            console.error('chatbot fetch failed', e);
+            const msg = e.message || 'Impossible de joindre le chatbot';
+            setMessages(prev => [...prev, { sender: 'bot', text: msg }]);
+        }
+    };
+
+    const handleKey = (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
     };
 
     return (
@@ -15,9 +47,21 @@ const Notch = () => {
             <div className="notch" onClick={toggleChat}>
                 <div className="notch-icon">
                     {/* أيقونة الـ chatbot */}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M21 10V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14l4-4h10l4 4V10z"></path>
-                    </svg>
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+  >
+    <polygon
+      fill="#4285f4"
+      points="16.64 15.13 17.38 13.88 20.91 13.88 22 12 19.82 8.25 16.75 8.25 15.69 6.39 14.5 6.39 14.5 5.13 16.44 5.13 17.5 7 19.09 7 16.9 3.25 12.63 3.25 12.63 8.25 14.36 8.25 15.09 9.5 12.63 9.5 12.63 12 14.89 12 15.94 10.13 18.75 10.13 19.47 11.38 16.67 11.38 15.62 13.25 12.63 13.25 12.63 17.63 16.03 17.63 15.31 18.88 12.63 18.88 12.63 20.75 16.9 20.75 20.18 15.13 18.09 15.13 17.36 16.38 14.5 16.38 14.5 15.13 16.64 15.13"
+    />
+    <polygon
+      fill="#669df6"
+      points="7.36 15.13 6.62 13.88 3.09 13.88 2 12 4.18 8.25 7.25 8.25 8.31 6.39 9.5 6.39 9.5 5.13 7.56 5.13 6.5 7 4.91 7 7.1 3.25 11.38 3.25 11.38 8.25 9.64 8.25 8.91 9.5 11.38 9.5 11.38 12 9.11 12 8.06 10.13 5.25 10.13 4.53 11.38 7.33 11.38 8.38 13.25 11.38 13.25 11.38 17.63 7.97 17.63 8.69 18.88 11.38 18.88 11.38 20.75 7.1 20.75 3.82 15.13 5.91 15.13 6.64 16.38 9.5 16.38 9.5 15.13 7.36 15.13"
+    />
+  </svg>
                 </div>
             </div>
 
@@ -32,13 +76,21 @@ const Notch = () => {
                         <div className="close-chat" onClick={toggleChat}>X</div>
                     </div>
                     <div className="chat-messages">
-                        <div className="message bot">
-                            <p>Hey Gamer! 👋 Je suis GamerBot, ton assistant virtuel. Pose-moi des questions sur nos produits, prix, livraison... Je suis là pour t'aider !</p>
-                        </div>
+                        {messages.map((m, i) => (
+                            <div key={i} className={`message ${m.sender}`}>
+                                <p>{m.text}</p>
+                            </div>
+                        ))}
                     </div>
                     <div className="chat-input">
-                        <input type="text" placeholder="Tape ton message..." />
-                        <button className='chat-input-button'>Envoyer</button>
+                        <input
+                            type="text"
+                            placeholder="Tape ton message..."
+                            value={inputText}
+                            onChange={e => setInputText(e.target.value)}
+                            onKeyDown={handleKey}
+                        />
+                        <button className='chat-input-button' onClick={sendMessage}>Envoyer</button>
                     </div>
                 </div>
             )}

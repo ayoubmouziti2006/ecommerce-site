@@ -38,7 +38,7 @@ function OrderDetails() {
     const handleCancel = async () => {
         setCancelError("");
 
-        const ok = await confirmBox("واش متأكد بغيتي تلغي هاد commande ؟");
+        const ok = await confirmBox("Êtes-vous sûr de vouloir annuler cette commande ?");
         if (!ok) return;
 
         setCancelLoading(true);
@@ -47,7 +47,7 @@ function OrderDetails() {
             // ✅ نعاودو نجيبو order باش يتبدل status
             await loadOrder();
         } catch (e) {
-            setCancelError(e.message || "مشكلة فـ إلغاء الطلب");
+            setCancelError(e.message || "Une erreur est survenue lors de l'annulation de la commande.");
         } finally {
             setCancelLoading(false);
         }
